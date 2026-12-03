@@ -23,7 +23,12 @@ Open http://127.0.0.1:5000 in your browser. Staff username: `staff`; demo passwo
 4. Click In Progress, then Resolved. In the private window, use Track report to look up the same ID.
 
 ## Testing
-On Windows: `.\.venv\Scripts\python.exe -m pytest -q` (on macOS/Linux: `.venv/bin/python -m pytest -q`). The test suite uses temporary databases. GitHub Actions is configured to run the tests on pushes and pull requests. The included test-results.txt records the available environment's actual result: 11 storage tests passed, web module skipped because Flask was not installed. After installing dependencies, rerun all tests; then record browser timings and five classmates' usability timings in testing-log.md.
+On Windows: `.\.venv\Scripts\python.exe -m pytest -q` (on macOS/Linux: `.venv/bin/python -m pytest -q`). The test suite uses temporary databases. GitHub Actions runs tests on pushes and pull requests. The latest local result is 14 tests passed; browser timings and usability observations in testing-log.md remain pending.
+
+## Deploy on Render
+The `render.yaml` Blueprint configures a free demo web service. In the Render Dashboard, create a Blueprint from this GitHub repository and deploy the `main` branch. Enter a strong, unique `FACILITY_PASSWORD` when prompted; Render generates `FACILITY_SECRET`. Render will provide the public `onrender.com` URL after deployment.
+
+The free demo stores its SQLite database at `/tmp/facility.db`, which is temporary. Reports can be lost when the service restarts or redeploys. Use persistent storage or a managed database before relying on this for real reports.
 
 ## Files
 - `app.py`: routes, session login, CSRF and HTML views
@@ -37,4 +42,4 @@ On Windows: `.\.venv\Scripts\python.exe -m pytest -q` (on macOS/Linux: `.venv/bi
 Local classroom prototype, not a production system. Custom CSS replaces Bootstrap so the UI does not require an external CDN. The staff account is shared; configure `FACILITY_PASSWORD` and `FACILITY_SECRET` before any broader deployment, and use HTTPS, individual accounts, rate limiting and privacy controls. Reports are accessible to anyone who knows their unguessable ID; do not include personal information. Alerts are dashboard-only, not email or SMS. A report can only progress one status at a time.
 
 ## GitHub
-Create a repository in your group's GitHub account. Upload the contents of this folder (including `.github/workflows/tests.yml` and `.gitignore`), not `.venv` or the local database. Verify the README and Actions tab. Copy the actual repository URL into the final submission and report. No remote repository has been created by this package.
+The source is published in the [public GitHub repository](https://github.com/Isha04-hacked/-facility-feedback-tracker-). The local database and virtual environment are excluded.

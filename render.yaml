@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: facility-feedback-tracker
+    runtime: python
+    plan: free
+    branch: main
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --bind 0.0.0.0:$PORT 'app:create_app()'
+    healthCheckPath: /
+    envVars:
+      - key: FACILITY_SECRET
+        generateValue: true
+      - key: FACILITY_PASSWORD
+        sync: false
+      - key: FACILITY_DB
+        value: /tmp/facility.db
